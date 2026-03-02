@@ -92,7 +92,7 @@
         <h2>LOCATION</h2>
         <p class="location-subtitle">Место проведения</p>
 
-        <a href="#" class="map-btn">Посмотреть на карте</a> <!-- Замени href на реальную ссылку на карту (Yandex/Google Maps) -->
+        <a href="https://maps.app.goo.gl/znoqpm1qsZvg35k36" class="map-btn">Посмотреть на карте</a> <!-- Замени href на реальную ссылку на карту (Yandex/Google Maps) -->
     </div>
 </section>
 
@@ -156,9 +156,63 @@
     </p>
 
     <div class="confirm-button">
-        <a href="#" class="btn">Заполнить форму</a> <!-- Замени href на реальную ссылку на форму (Google Forms / Tilda) -->
-    </div>
+    <button type="button" class="btn" 
+            onclick="document.getElementById('rsvpModal').style.display='block'">
+      Заполнить форму
+    </button>
+</div>
 </section>
+<!-- Модальное окно с формой RSVP -->
+<div id="rsvpModal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal" onclick="document.getElementById('rsvpModal').style.display='none'">×</span>
+    
+    <h2>Подтверждение присутствия</h2>
+    <p style="text-align:center; margin-bottom: 2rem; color:#555;">
+      Пожалуйста, заполните форму до 10 июня 2026
+    </p>
 
+    <!-- Здесь ваша форма. Пример с отправкой через Formspree -->
+    <form action="https://formspree.io/f/ВАШ_FORMSPREE_ID" method="POST">
+      
+      <div class="form-group">
+        <label for="name">Имя / Имена гостей</label>
+        <input type="text" id="name" name="Имя" required placeholder="Иван и Анна">
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Телефон</label>
+        <input type="tel" id="phone" name="Телефон" placeholder="+7 (___) ___-__-__">
+      </div>
+
+      <div class="form-group">
+        <label>Придёте?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="attendance" value="Да, приду(ём)" required> Да, приду(ём)</label>
+          <label><input type="radio" name="attendance" value="Нет, не смогу"> Нет, не смогу</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="count">Количество человек</label>
+        <select id="count" name="Количество человек">
+          <option value="">Выберите</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5+">5 и больше</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="comment">Комментарии / пожелания / аллергии</label>
+        <textarea id="comment" name="Комментарий" rows="4" placeholder="Например: без глютена, с ребёнком 5 лет..."></textarea>
+      </div>
+
+      <button type="submit" class="btn submit-btn">Отправить</button>
+    </form>
+  </div>
+</div>
 </body>
 </html>
