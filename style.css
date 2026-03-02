@@ -1,0 +1,612 @@
+@font-face {
+    font-family: 'Bodoni';
+    src: url('fonts/ofont.ru_FoglihtenNo06.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'QuantAntiquaC';
+    src: url('fonts/ofont.ru_QuantAntiquaC.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Manrope';
+    src: url('fonts/ofont.ru_Manrope.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* Глобальные стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: #f8f7f2;
+    color: #2d2d2d;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* БЛОК 1 – Фоновая фотография с основными надписями */
+.block1 {
+    height: 100vh;                      /* Полная высота экрана */
+    min-height: 600px;                  /* минимальная высота, чтобы не сжималось слишком сильно */
+    background: url('1.png') 
+                center/cover no-repeat fixed;  /* fixed — фон не двигается при скролле */
+    
+    /* Замените ссылку выше на свою фотографию оранжереи/сада/зала */
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;            /* вертикальное центрирование */
+    align-items: center;                /* горизонтальное центрирование */
+    text-align: center;
+    color: white;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.90);  /* тень для читаемости на светлом фоне */
+}
+
+/* Заголовок WEDDING DAY */
+.block1 h1 {
+    font-family: 'Bodoni', sans-serif;
+    font-size: clamp(4rem, 10vw, 12rem);   /* адаптивный размер */
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.6rem;
+    line-height: 0.9;
+}
+
+/* Имена жениха и невесты */
+.block1 .names {
+    font-family: 'QuantAntiquaC', serif;
+    font-size: clamp(3rem, 8vw, 8rem);
+    font-weight: 500;
+    margin: 1rem 0 1.2rem;
+    letter-spacing: 0.05em;
+}
+
+/* Дата */
+.block1 .date {
+    font-family: 'QuantAntiquaC', serif;
+    font-size: clamp(2.2rem, 5vw, 4.5rem);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+}
+
+/* Адаптивность для телефонов */
+@media (max-width: 768px) {
+    .block1 {
+        height: 100vh;
+        background-attachment: scroll;     /* на мобильных fixed иногда глючит */
+    }
+
+    .block1 h1 {
+        font-size: clamp(3.2rem, 12vw, 7rem);
+    }
+
+    .block1 .names {
+        font-size: clamp(2.4rem, 10vw, 6rem);
+    }
+
+    .block1 .date {
+        font-size: clamp(1.8rem, 6vw, 3.5rem);
+    }
+}
+
+/* Переход — оторванная бумага между блоками */
+.torn-paper-transition {
+    height: 120px;                    /* высота "оборванного" края — подберите под визуал */
+    margin-top: -90px;                /* наложение на предыдущий блок */
+    /* background: #f8f7f2;              цвет фона следующего блока */
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.torn-paper-transition::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('4.png') bottom / 100% 140px no-repeat;
+    /* или ваша собственная SVG/PNG с прозрачным фоном */
+    transform: translateY(15px);   /* ← перевернули + сдвиг */
+    opacity: 0.97;
+    pointer-events: none;
+}
+
+/* БЛОК 2 – Белый фон с текстом и отсчётом */
+.block2 {
+    background: #ffffff;
+    padding: 5rem 1.5rem 6rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.greeting {
+    font-family: 'Bodoni', serif;
+    font-size: clamp(2.6rem, 7vw, 4.8rem);
+    color: #4a5e3a;
+    margin-bottom: 1.8rem;
+}
+
+/* Текст перед разделителем — убираем все отступы снизу */
+.invitation-text {
+    font-size: clamp(1.2rem, 4vw, 1.45rem);
+    max-width: 760px;
+    margin: 0 auto 0;               /* 0 снизу — вплотную */
+    line-height: 1.7;
+    color: #444;
+}
+
+/* Разделитель — нулевые отступы + отрицательные для прижатия */
+/* Дополнительно для .divider — фиксированная высота контейнера + обрезка */
+.divider {
+    margin: 0 auto;                 /* без отступов */
+    max-width: 400px;
+    height: 85px;                   /* высота только дизайна разделителя — подгони под свою картинку (например, 40-80px) */
+    overflow: hidden;               /* обрезает лишнее сверху и снизу */
+    position: relative;             /* для позиционирования картинки внутри */
+    background: transparent;
+}
+
+/* Картинка — сдвигаем вверх, чтобы обрезать белый/пустой край сверху */
+.divider-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    position: absolute;
+    top: -120px;                    /* сдвиг вверх — подгони значение (например, -80px до -200px), чтобы убрать верхний зазор */
+    left: 0;
+    opacity: 0.9;
+    mix-blend-mode: multiply;       /* если белый фон ещё виден */
+}
+
+/* Отсчёт чуть отодвинут от разделителя */
+.countdown-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    color: #4a5e3a;
+    margin: 0.6rem 0 1.8rem;        /* 0.6rem сверху — небольшой отступ после разделителя */
+}
+
+/* Заголовок "До нашей свадьбы осталось" — прижимаем вверх вплотную */
+.countdown-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    color: #4a5e3a;
+    margin: 0.1rem 0 1.8rem;        /* почти 0 сверху */
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.8rem 3rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.countdown-item {
+    text-align: center;
+    min-width: 100px;
+}
+
+.countdown-item span {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    font-weight: 700;
+    color: #444;
+    line-height: 1;
+}
+
+.countdown-item .label {
+    font-size: 1.1rem;
+    color: #666;
+    margin-top: 0.6rem;
+    text-transform: lowercase;
+}
+
+@media (max-width: 480px) {
+    .block1 h1 {
+        font-size: clamp(2.8rem, 14vw, 5.5rem);
+    }
+
+    .block1 .names {
+        font-size: clamp(2rem, 12vw, 4.8rem);
+    }
+
+    .block1 .date {
+        font-size: clamp(1.6rem, 8vw, 3rem);
+    }
+
+    .block2 {
+        padding: 4rem 1rem 5rem;
+    }
+
+    .countdown {
+        gap: 1.2rem 2rem;
+    }
+
+    .countdown-item span {
+        font-size: clamp(2.4rem, 10vw, 4.2rem);
+    }
+    .greeting{
+         font-size: clamp(1.4rem, 10vw, 4.2rem);
+    }
+}
+
+/* На маленьких экранах (телефоны) — счётчик строго в одну строку */
+@media (max-width: 600px) {
+    .countdown {
+        flex-wrap: nowrap;              /* запрещаем перенос на новую строку */
+        flex-direction: row;            /* горизонтально в ряд */
+        gap: 0.8rem 1.2rem;             /* уменьшаем расстояние между элементами */
+        justify-content: center;
+        padding: 0 1rem;                /* небольшие отступы по бокам, чтобы не вылезало */
+        overflow-x: auto;               /* если очень узко — можно будет скроллить горизонтально */
+    }
+
+    .countdown-item {
+        min-width: auto;                /* убираем фиксированную ширину */
+        flex: 1;                        /* элементы равномерно растягиваются */
+        text-align: center;
+    }
+
+    .countdown-item span {
+        font-size: clamp(2.2rem, 9vw, 3.8rem);  /* чуть меньше, чтобы влезло */
+        line-height: 1;
+    }
+
+    .countdown-item .label {
+        font-size: 0.9rem;              /* метки поменьше */
+        margin-top: 0.3rem;
+    }
+}
+
+
+
+
+/* БЛОК 3 – Место проведения с фоновой картинкой */
+.block3 {
+    height: 100vh;                   /* высота блока — подгони под нужную (60-80vh) */
+    min-height: 500px;
+    position: relative;
+    overflow: hidden;
+}
+
+.block3 .location-bg {
+    background: url('3.jpg') 
+                center/cover no-repeat;
+    
+
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    /* color: white; */
+    text-shadow: 0 2px 12px rgba(0,0,0,0.8); /* тень для читаемости */
+    position: relative;
+}
+
+.location-bg::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.25); /* лёгкий тёмный оверлей, чтобы текст лучше читался — можно убрать или уменьшить до 0.15 */
+    z-index: 1;
+}
+
+.location-bg > * {
+    position: relative;
+    z-index: 2;
+}
+
+.block3 h2 {
+    font-family: 'Bodoni', serif;
+    color: white;
+    font-size: clamp(4.5rem, 12vw, 10rem); /* большая надпись как на фото */
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    margin-bottom: 0.8rem;
+    line-height: 0.9;
+}
+
+.location-subtitle {
+    color: white;
+    font-family: 'Manrope', serif;
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+    font-weight: 400;
+    margin-bottom: 3rem;
+    opacity: 0.95;
+}
+
+.map-btn {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    padding: 1rem 2.5rem;
+    border: 2px solid rgba(255,255,255,0.6);
+    border-radius: 50px;
+    font-family: 'Manrope', serif;
+    font-size: 1.4rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    margin-top: 9rem;
+    
+}
+
+.map-btn:hover {
+    background: rgba(255,255,255,0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+}
+
+/* Адаптив для мобильных */
+@media (max-width: 768px) {
+    .block3 {
+        height: 90vh;
+        min-height: 400px;
+    }
+
+    .block3 h2 {
+        font-size: clamp(3.5rem, 14vw, 7rem);
+    }
+
+    .location-subtitle {
+        font-size: clamp(1rem, 6vw, 2.8rem);
+    }
+
+    .map-btn {
+        padding: 0.9rem 2rem;
+        font-size: 1.2rem;
+    }
+}
+
+/* БЛОК 4 – Расписание (TIMING) */
+.block4 {
+    background: #ffffff;
+    padding: 5rem 1.5rem 6rem;
+    text-align: center;
+}
+
+.block4 h2 {
+    font-family: 'Bodoni', serif;
+    font-size: clamp(3.5rem, 9vw, 7rem);
+    color: #4a5e3a;
+    margin-bottom: 0.6rem;
+    letter-spacing: 0.08em;
+}
+
+.timing-subtitle {
+    font-family: 'Manrope', serif;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    color: #666;
+    margin-bottom: 3.5rem;
+    font-weight: 300;
+}
+
+.timing-list {
+    font-family: 'Manrope', serif;
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+}
+
+.timing-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+    color: #4a5e3a;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.time {
+    font-weight: 700;
+    min-width: 100px;
+    text-align: left;
+    color: #3a5f2e; /* тёмно-зелёный, как на фото */
+}
+
+.description {
+    text-align: right;
+    flex: 1;
+    padding-left: 1.5rem;
+}
+
+/* Адаптив для мобильных — тайминги остаются в одну строку, но текст уменьшается */
+@media (max-width: 600px) {
+    .timing-item {
+        font-size: clamp(1.1rem, 4vw, 1.5rem);
+        gap: 1rem;
+    }
+
+    .time {
+        min-width: 80px;
+    }
+
+    .block4 {
+        padding: 4rem 1rem 5rem;
+    }
+
+    .timing-subtitle {
+        margin-bottom: 2.5rem;
+    }
+}
+
+/* БЛОК 5 – Dress Code */
+.block5 {
+    background: #4a5e3a;            /* тёмно-зелёный как на фото */
+    color: white;
+    padding: 6rem 1.5rem 7rem;
+    text-align: center;
+}
+
+.block5 h2 {
+    font-family: 'Bodoni', serif;
+    font-size: clamp(3.8rem, 10vw, 8rem);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+}
+
+.dress-subtitle {
+    font-family: 'Manrope', serif;
+    font-size: clamp(1.5rem, 4.5vw, 2.4rem);
+    opacity: 0.9;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+}
+
+.dress-text {
+    font-family: 'Manrope', serif;
+    font-size: clamp(1.2rem, 3.8vw, 1.6rem);
+    max-width: 800px;
+    margin: 0 auto 3.5rem;
+    line-height: 1.7;
+}
+
+.palette {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin: 2.5rem auto 4rem;
+    max-width: 700px;
+}
+
+.swatch {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 3px solid rgba(255,255,255,0.35);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+}
+
+/* Цвета палитры — подгони под свою фотографию */
+.c1 { background: #5c4033; }   /* тёмно-коричневый */
+.c2 { background: #f0e9d2; }   /* бежевый */
+.c3 { background: #f7e8a4; }   /* светло-жёлтый */
+.c4 { background: #a8c686; }   /* светло-зелёный */
+.c5 { background: #d1d1c2; }   /* серо-бежевый */
+.c6 { background: url('kor.jpg'); }   /* терракот/коричневый шёлк */
+.c7 { background: url('bej.jpg'); }   /* золотисто-жёлтый */
+.c8 { background: url('shelt.jpg'); }   /* серебристый */
+.c9 { background: url('zelen.jpg'); }   /* тёмно-зелёный */
+.c10 { background: url('ser.jpg'); }
+
+.outfits {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.outfits img {
+    width: 700px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+    transition: transform 0.3s ease;
+}
+
+.outfits img:hover {
+    transform: scale(1.05);
+}
+
+/* Адаптив для телефонов */
+@media (max-width: 768px) {
+    .block5 {
+        padding: 5rem 1rem 6rem;
+    }
+
+    .block5 h2 {
+        font-size: clamp(3rem, 12vw, 6rem);
+    }
+
+    .dress-text {
+        font-size: clamp(1.1rem, 4vw, 1.4rem);
+    }
+
+    .swatch {
+        width: 50px;
+        height: 50px;
+    }
+
+    .outfits img {
+        width: 320px;
+        height: 200px;
+    }
+}
+
+/* БЛОК 6 – Подтверждение присутствия (белый фон) */
+.block6 {
+    background: #ffffff;            /* белый фон, как в блоке 2 */
+    padding: 4rem 1.5rem 5rem;
+    text-align: center;
+}
+
+.confirm-text {
+    font-size: clamp(1.3rem, 4vw, 1.8rem);
+    max-width: 700px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.6;
+    color: #444;
+}
+
+.confirm-button {
+    display: flex;
+    justify-content: center;
+}
+
+.btn {
+    background: #4a5e3a;            /* зелёный, как в теме */
+    color: white;
+    padding: 1.1rem 2.8rem;
+    border-radius: 50px;
+    font-size: 1.4rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.35);
+}
+
+.btn:hover {
+    background: #5c7449;
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+}
+
+/* Адаптив для мобильных */
+@media (max-width: 768px) {
+    .block6 {
+        padding: 3rem 1rem 4rem;
+    }
+
+    .confirm-text {
+        font-size: clamp(1.2rem, 5vw, 1.6rem);
+    }
+
+    .btn {
+        padding: 1rem 2.2rem;
+        font-size: 1.3rem;
+        width: 80%;
+    }
+}

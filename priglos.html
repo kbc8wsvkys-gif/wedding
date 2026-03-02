@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Свадьба Julia & Andrew — 26.06.2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- БЛОК 1 – Фоновая фотография с основными надписями -->
+    <section class="block1">
+        <h1>WEDDING DAY</h1>
+        <div class="names">Julia & Andrew</div>
+        <div class="date">26.06.2026</div>
+    </section>
+
+    <div class="torn-paper-transition"></div>
+
+    <!-- БЛОК 2 – Белый фон + текст + отсчёт -->
+    <section class="block2">
+        <h2 class="greeting">Дорогие родные и друзья!</h2>
+
+        <p class="invitation-text">
+            В нашей жизни скоро состоится важное событие – свадьба.<br>
+            Мы будем рады, если вы разделите это важное событие вместе с нами.
+        </p>
+
+        <div class="divider">
+            <!-- Здесь можно вставить декоративный разделитель (линия, веточка, сердечко и т.д.) -->
+            <img src="6.png" alt="разделитель" class="divider-img">
+            <!-- Или просто CSS-линия: замените img на <div class="line"></div> -->
+        </div>
+
+        <p class="countdown-title">До нашей свадьбы осталось</p>
+
+        <div class="countdown">
+            <div class="countdown-item">
+                <span id="days">135</span>
+                <span class="label">дней</span>
+            </div>
+            <div class="countdown-item">
+                <span id="hours">00</span>
+                <span class="label">часов</span>
+            </div>
+            <div class="countdown-item">
+                <span id="minutes">00</span>
+                <span class="label">минут</span>
+            </div>
+            <div class="countdown-item">
+                <span id="seconds">00</span>
+                <span class="label">секунд</span>
+            </div>
+        </div>
+    </section>
+    
+    <div class="torn-paper-transition2"></div>
+
+    <script>
+        // Обратный отсчёт до 26 июня 2026, 16:00 (можно изменить время)
+        const weddingDate = new Date('2026-06-26T16:00:00').getTime();
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            let diff = weddingDate - now;
+
+            if (diff < 0) {
+                document.querySelector('.countdown').innerHTML = '<p style="font-size:2.2rem; color:#4a5e3a;">Свадьба уже состоялась!</p>';
+                return;
+            }
+
+            const days    = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours   = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent    = days;
+            document.getElementById('hours').textContent   = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+
+    <!-- БЛОК 3 – Место проведения (LOCATION) -->
+<section class="block3">
+    
+    <div class="location-bg">
+        <h2>LOCATION</h2>
+        <p class="location-subtitle">Место проведения</p>
+
+        <a href="#" class="map-btn">Посмотреть на карте</a> <!-- Замени href на реальную ссылку на карту (Yandex/Google Maps) -->
+    </div>
+</section>
+
+<!-- БЛОК 4 – Timing / Расписание -->
+<section class="block4">
+    <h2>TIMING</h2>
+    <p class="timing-subtitle">Расписание торжества</p>
+
+    <div class="timing-list">
+        <div class="timing-item">
+            <span class="time">15:30</span>
+            <span class="description">Сбор гостей, фуршет</span>
+        </div>
+        <div class="timing-item">
+            <span class="time">16:00</span>
+            <span class="description">Торжественная церемония</span>
+        </div>
+        <div class="timing-item">
+            <span class="time">17:30</span>
+            <span class="description">Праздничный ужин</span>
+        </div>
+        <div class="timing-item">
+            <span class="time">23:30</span>
+            <span class="description">Завершение банкета</span>
+        </div>
+    </div>
+</section>
+
+<!-- БЛОК 5 – Dress Code -->
+<section class="block5">
+    <h2>DRESS CODE</h2>
+    <p class="dress-subtitle">Внешний вид</p>
+
+    <p class="dress-text">
+        Мы хотим создать особенную атмосферу на нашем торжестве,<br>
+        поэтому просим вас учесть дресс-код при выборе наряда
+    </p>
+
+    <div class="palette">
+        <div class="swatch c1"></div>
+        <div class="swatch c2"></div>
+        <div class="swatch c3"></div>
+        <div class="swatch c4"></div>
+        <div class="swatch c5"></div>
+        <div class="swatch c6"></div>
+        <div class="swatch c7"></div>
+        <div class="swatch c8"></div>
+        <div class="swatch c9"></div>
+        <div class="swatch c10"></div>
+    </div>
+
+    <div class="outfits">
+        <img src="5.png" alt="Пример наряда 1">
+        
+</section>
+<!-- БЛОК 6 – Подтверждение присутствия -->
+<section class="block6">
+    <p class="confirm-text">
+        Просим подтвердить своё присутствие,<br>
+        заполнив форму ниже
+    </p>
+
+    <div class="confirm-button">
+        <a href="#" class="btn">Заполнить форму</a> <!-- Замени href на реальную ссылку на форму (Google Forms / Tilda) -->
+    </div>
+</section>
+
+</body>
+</html>
